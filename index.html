@@ -1211,7 +1211,7 @@
         <div class="ratio-header">
           <div class="ratio-title">
             <span>⚖️ 학기말 합산 반영 비율 (%)</span>
-            <span style="font-size:0.8rem; font-weight:normal; color:var(--slate-500);">(각 영역 원점수 100점 만점 기준 환산 가중치)</span>
+            <span style="font-size:0.8rem; font-weight:normal; color:var(--slate-500);">(정기시험: 100점 만점 × 반영비율% 환산 / 수행평가: 반영비율 = 만점 그대로 합산)</span>
           </div>
           <div id="ratioSumBadge" class="ratio-sum-badge valid">
             <span>합계: 100% (정상)</span>
@@ -1520,7 +1520,7 @@
         const item = document.createElement('div');
         item.className = 'ratio-item';
         item.innerHTML = `
-          <span>📝 ${i}차 정기(지필)</span>
+          <span>📝 ${i}차 정기(지필) <small style="color:var(--slate-400); font-weight:500;">(100점 만점)</small></span>
           <div class="input-row">
             <input type="number" id="ratio_w${i}" value="${defaultRatios[`w${i}`] || 0}" min="0" max="100" step="1" oninput="checkRatioSum()">
             <span style="font-size:0.9rem; font-weight:700; color:var(--slate-500);">%</span>
@@ -1534,7 +1534,7 @@
         const item = document.createElement('div');
         item.className = 'ratio-item';
         item.innerHTML = `
-          <span>⭐ 수행평가 ${i}영역</span>
+          <span>⭐ 수행평가 ${i}영역 <small style="color:var(--slate-400); font-weight:500;">(비율=만점)</small></span>
           <div class="input-row">
             <input type="number" id="ratio_p${i}" value="${defaultRatios[`p${i}`] || 0}" min="0" max="100" step="1" oninput="checkRatioSum()">
             <span style="font-size:0.9rem; font-weight:700; color:var(--slate-500);">%</span>
@@ -1651,12 +1651,12 @@
       for (let i = 1; i <= eCnt; i++) {
         const rEl = document.getElementById(`ratio_w${i}`);
         const wEl = document.getElementById(`weight-label-w${i}`);
-        if (rEl && wEl) wEl.textContent = `반영비율: ${rEl.value}%`;
+        if (rEl && wEl) wEl.textContent = `반영비율: ${rEl.value}% (100점 만점 환산)`;
       }
       for (let i = 1; i <= pCnt; i++) {
         const rEl = document.getElementById(`ratio_p${i}`);
         const wEl = document.getElementById(`weight-label-p${i}`);
-        if (rEl && wEl) wEl.textContent = `반영비율: ${rEl.value}%`;
+        if (rEl && wEl) wEl.textContent = `반영비율: ${rEl.value}% (${rEl.value}점 만점 합산)`;
       }
     }
 
@@ -1797,13 +1797,10 @@
         return;
       }
 
-      // 반영 비율 가중치 가져오기
+      // 반영 비율 가중치 가져오기 (정기시험은 100점 만점 기준 비율 환산, 수행평가는 반영비율=만점 그대로 합산)
       let weights = {};
       for (let i = 1; i <= eCnt; i++) {
         weights[`w${i}`] = (parseFloat(document.getElementById(`ratio_w${i}`).value) || 0) / 100;
-      }
-      for (let i = 1; i <= pCnt; i++) {
-        weights[`p${i}`] = (parseFloat(document.getElementById(`ratio_p${i}`).value) || 0) / 100;
       }
 
       // 1. 각 학생 객체 생성 및 환산 점수 합산
@@ -1825,7 +1822,7 @@
           allZero: true
         };
 
-        // 지필 점수 취합
+        // 지필 점수 취합 (만점 100점 × 반영비율)
         for (let i = 1; i <= eCnt; i++) {
           const val = (db[`w${i}`] && db[`w${i}`][sid] !== undefined) ? db[`w${i}`][sid] : '-';
           sObj.scores[`w${i}`] = val;
@@ -1845,7 +1842,7 @@
           }
         }
 
-        // 수행 점수 취합
+        // 수행 점수 취합 (반영비율 = 만점이므로 원점수 그대로 합산)
         for (let i = 1; i <= pCnt; i++) {
           const val = (db[`p${i}`] && db[`p${i}`][sid] !== undefined) ? db[`p${i}`][sid] : '-';
           sObj.scores[`p${i}`] = val;
@@ -1861,12 +1858,12 @@
           const numVal = parseFloat(val);
           if (!isNaN(numVal)) {
             if (numVal > 0) sObj.allZero = false;
-            sObj.total += numVal * weights[`p${i}`];
+            sObj.total += numVal;
           }
         }
 
         // 소수점 둘째 자리 반올림 (나이스 규정: 소수 첫째자리까지 산출 시)
-        sObj.total = Math.round(sObj.total * 10) / 10;
+        sObj.total = Math.round((sObj.total + Number.EPSILON) * 10) / 10;
 
         // 미등록 공란이 아닌 실제 유효 학생만 포함
         if (!sObj.allZero || sObj.excluded) {
@@ -2411,14 +2408,14 @@
 
           const noise = () => (Math.random() - 0.5) * 10;
 
-          const clamp = (val) => Math.max(0, Math.min(100, Math.round(val * 10) / 10));
+          const clamp = (val, max = 100) => Math.max(0, Math.min(max, Math.round(val * 10) / 10));
 
-          db.w1[sid] = clamp(baseAbility + noise());
-          db.w2[sid] = clamp(baseAbility + noise());
-          db.p1[sid] = clamp(baseAbility + noise() + 5);
-          db.p2[sid] = clamp(baseAbility + noise() + 5);
-          db.p3[sid] = clamp(baseAbility + noise() + 5);
-          db.p4[sid] = clamp(baseAbility + noise() + 5);
+          db.w1[sid] = clamp(baseAbility + noise(), 100);
+          db.w2[sid] = clamp(baseAbility + noise(), 100);
+          db.p1[sid] = clamp((baseAbility + noise() + 5) * 0.1, 10);
+          db.p2[sid] = clamp((baseAbility + noise() + 5) * 0.1, 10);
+          db.p3[sid] = clamp((baseAbility + noise() + 5) * 0.1, 10);
+          db.p4[sid] = clamp((baseAbility + noise() + 5) * 0.1, 10);
         }
       }
 
