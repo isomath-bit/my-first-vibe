@@ -410,32 +410,72 @@
 
     .cut-score-card {
       background: white;
-      padding: 12px 14px;
+      padding: 14px 12px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--slate-200);
+      border: 1.5px solid var(--slate-200);
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .cut-score-card.min-std-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+      position: relative;
+    }
+
+    .min-std-pill {
+      display: inline-block;
+      background: #d97706;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      letter-spacing: 0.02em;
+    }
+
+    .cut-score-card.fail-std-card {
+      background: #fef2f2;
+      border: 2px solid #f87171;
     }
 
     .cut-score-grade {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 800;
-      margin-bottom: 4px;
     }
 
     .cut-score-grade.a { color: #2563eb; }
     .cut-score-grade.b { color: #0284c7; }
     .cut-score-grade.c { color: #059669; }
     .cut-score-grade.d { color: #d97706; }
-    .cut-score-grade.e { color: #dc2626; }
+    .cut-score-grade.e { color: #b45309; }
 
     .cut-score-card input {
-      width: 80px;
+      width: 74px;
       padding: 6px 8px;
-      border: 1px solid var(--slate-300);
+      border: 1.5px solid var(--slate-300);
       border-radius: 6px;
       text-align: center;
       font-size: 0.95rem;
       font-weight: 700;
+      background: white;
+    }
+
+    .cut-score-card.min-std-card input {
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .cut-score-hint {
+      font-size: 0.75rem;
+      color: var(--slate-500);
+      font-weight: 600;
     }
 
     /* 나이스 가이드 박스 */
@@ -492,18 +532,60 @@
       color: #0284c7;
     }
 
-    /* STEP 2: 업로드 그리드 */
+    /* STEP 2: 업로드 영역 그룹 (정기시험 / 수행평가 행 분리) */
+    .upload-group {
+      margin-bottom: 22px;
+      padding: 18px 20px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+    }
+
+    .upload-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .upload-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .upload-group-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--slate-800);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .upload-group-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: white;
+      color: var(--primary);
+      border: 1px solid var(--primary-light);
+    }
+
     .upload-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
     }
 
     .upload-card {
       border: 2px dashed var(--slate-300);
       border-radius: var(--radius-lg);
-      padding: 24px 20px;
-      background: var(--slate-50);
+      padding: 20px 16px;
+      background: white;
       text-align: center;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -512,7 +594,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 180px;
+      min-height: 155px;
     }
 
     .upload-card:hover {
@@ -784,6 +866,22 @@
       font-weight: 600;
     }
 
+    .stat-summary-strip {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .stat-summary-strip strong {
+      color: var(--slate-900);
+    }
+
     .grade-bar-list {
       display: flex;
       flex-direction: column;
@@ -791,31 +889,57 @@
     }
 
     .grade-bar-item {
-      display: flex;
+      display: grid;
+      grid-template-columns: 118px 1fr auto;
       align-items: center;
       gap: 12px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+    }
+
+    .grade-bar-item.abs-item {
+      grid-template-columns: 128px 1fr auto;
     }
 
     .grade-bar-label {
-      width: 75px;
       font-weight: 700;
       color: var(--slate-700);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .grade-bar-label-main {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grade-bar-label-sub {
+      font-size: 0.72rem;
+      color: var(--slate-500);
+      font-weight: 600;
     }
 
     .grade-bar-track {
-      flex: 1;
-      height: 18px;
+      height: 24px;
       background: var(--slate-100);
-      border-radius: 99px;
+      border-radius: 8px;
       overflow: hidden;
       position: relative;
+      border: 1px solid var(--slate-200);
     }
 
     .grade-bar-fill {
       height: 100%;
-      border-radius: 99px;
+      border-radius: 6px;
       transition: width 0.5s ease-out;
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+      color: white;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
     .grade-bar-fill.rel-1 { background: #4f46e5; }
@@ -831,15 +955,59 @@
     .grade-bar-fill.abs-E { background: #e11d48; }
     .grade-bar-fill.abs-I { background: #7f1d1d; }
 
-    .grade-bar-count {
-      width: 140px;
+    .grade-bar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 175px;
       text-align: right;
       font-size: 0.82rem;
       color: var(--slate-600);
     }
 
-    .grade-bar-count b {
+    .grade-bar-meta b {
       color: var(--slate-900);
+    }
+
+    .cut-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--primary-50);
+      color: var(--primary);
+      border: 1px solid var(--primary-light);
+      white-space: nowrap;
+    }
+
+    .cut-pill.abs-cut {
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+
+    .cut-pill.abs-cut-min {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .cut-pill.abs-cut-fail {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #fca5a5;
+    }
+
+    @media (max-width: 640px) {
+      .grade-bar-item, .grade-bar-item.abs-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .grade-bar-meta {
+        justify-content: flex-start;
+      }
     }
 
     /* STEP 4: 결과 탭 및 테이블 */
@@ -1070,43 +1238,183 @@
     }
 
     /* 인쇄 전용 스타일 */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 10mm;
+    }
+
     @media print {
-      body {
-        background: white;
-        color: black;
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
-      .header, .security-notice-bar, .card:not(#resultCard), .action-btn-area, .table-filter-bar, .tab-nav-bar, footer {
+      body {
+        background: white !important;
+        color: #111827 !important;
+        font-size: 9pt;
+      }
+      .header, .security-notice-bar, #step1Card, #step2Card, .action-btn-area,
+      #resultCard .card-header-flex, .table-filter-bar, .tab-nav-bar,
+      #failAlertBanner button, footer, .no-print {
         display: none !important;
       }
-      .card#resultCard {
-        box-shadow: none;
-        border: none;
-        padding: 0;
-        margin: 0;
+      .main-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
       }
       #dashboardSection {
         display: block !important;
       }
-      .table-responsive {
-        border: 1px solid black;
-        overflow: visible;
-      }
-      table.data-table {
-        min-width: 100%;
-        font-size: 10pt;
-      }
-      table.data-table th, table.data-table td {
-        border: 1px solid #999;
-        padding: 6px 4px;
-      }
       .print-header {
         display: block !important;
+        border-bottom: 2px solid #1e293b;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      .print-header h2 {
+        font-size: 15pt;
+        font-weight: 800;
+        color: #0f172a;
         text-align: center;
-        margin-bottom: 20px;
+        margin-bottom: 6px;
+      }
+      .print-meta-box {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 8.5pt;
+        color: #334155;
+      }
+      .kpi-grid {
+        display: grid !important;
+        grid-template-columns: repeat(5, 1fr) !important;
+        gap: 8px !important;
+        margin-bottom: 12px !important;
+        break-inside: avoid;
+      }
+      .kpi-card {
+        padding: 8px 10px !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .kpi-title {
+        font-size: 7pt !important;
+      }
+      .kpi-value {
+        font-size: 12pt !important;
+      }
+      .kpi-sub {
+        font-size: 7pt !important;
+      }
+      .stats-layout {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+        margin-bottom: 14px !important;
+        break-inside: avoid;
+      }
+      .stat-box {
+        padding: 10px 12px !important;
+        border-radius: 6px !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .stat-box-title {
+        font-size: 9pt !important;
+        margin-bottom: 8px !important;
+      }
+      .stat-summary-strip {
+        font-size: 7.2pt !important;
+        padding: 5px 8px !important;
+        margin-bottom: 8px !important;
+      }
+      .grade-bar-list {
+        gap: 6px !important;
+      }
+      .grade-bar-item, .grade-bar-item.abs-item {
+        grid-template-columns: 92px 1fr auto !important;
+        gap: 6px !important;
+        font-size: 7.5pt !important;
+      }
+      .grade-bar-track {
+        height: 15px !important;
+      }
+      .grade-bar-meta {
+        min-width: 125px !important;
+        font-size: 7.3pt !important;
+      }
+      .cut-pill {
+        font-size: 6.8pt !important;
+        padding: 1px 5px !important;
+      }
+      .card#resultCard {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .fail-warning-banner {
+        padding: 8px 12px !important;
+        margin-bottom: 10px !important;
+        border-radius: 6px !important;
+      }
+      .table-responsive {
+        border: 1px solid #475569 !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+      table.data-table {
+        min-width: 100% !important;
+        width: 100% !important;
+        font-size: 8pt !important;
+      }
+      table.data-table thead {
+        display: table-header-group;
+      }
+      table.data-table tr {
+        break-inside: avoid;
+      }
+      table.data-table th {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+        padding: 5px 3px !important;
+        font-size: 7.5pt !important;
+      }
+      table.data-table td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 4px 3px !important;
+        font-size: 7.8pt !important;
+      }
+      .badge-fail {
+        animation: none !important;
+      }
+      .grade-badge {
+        width: 16px !important;
+        height: 16px !important;
+        line-height: 16px !important;
+        font-size: 7pt !important;
+      }
+      .print-footer {
+        display: flex !important;
+        justify-content: flex-end;
+        gap: 28px;
+        margin-top: 18px;
+        padding-top: 10px;
+        border-top: 1px dashed #cbd5e1;
+        font-size: 9pt;
+        color: #334155;
+        break-inside: avoid;
       }
     }
 
-    .print-header {
+    .print-header, .print-footer {
       display: none;
     }
 
@@ -1127,7 +1435,7 @@
           <span class="header-badge">2022 개정 5등급제</span>
         </h1>
         <p class="header-desc">
-          지필평가 및 수행평가 합산 성적 점검 • 경기도교육청(나이스) 중간석차 백분율 산출 • 최소성취수준(40%) 미도달 선별
+          지필·수행평가 합산 성적 점검 • 경기도교육청(나이스) 5등급제 산출(반올림·중간석차 적용) • 최소성취수준 미도달 선별
         </p>
       </div>
       <div class="header-actions">
@@ -1173,9 +1481,9 @@
         <div class="form-group">
           <label class="form-label"><span>대상 학년</span></label>
           <select id="gradeSelect" class="form-control" onchange="renderRatioInputs()">
-            <option value="1" selected>1학년 (10101~)</option>
-            <option value="2">2학년 (20101~)</option>
-            <option value="3">3학년 (30101~)</option>
+            <option value="1" selected>1학년</option>
+            <option value="2">2학년</option>
+            <option value="3">3학년</option>
           </select>
         </div>
 
@@ -1199,11 +1507,6 @@
             <option value="6">6개 영역</option>
           </select>
         </div>
-
-        <div class="form-group">
-          <label class="form-label"><span>최소성취수준 기준점 (미도달 판정)</span></label>
-          <input type="number" id="passLimit" class="form-control" value="40" step="0.5" min="0" max="100" onchange="updateSummaryIfCalculated()">
-        </div>
       </div>
 
       <!-- 반영 비율 설정 영역 -->
@@ -1211,7 +1514,7 @@
         <div class="ratio-header">
           <div class="ratio-title">
             <span>⚖️ 학기말 합산 반영 비율 (%)</span>
-            <span style="font-size:0.8rem; font-weight:normal; color:var(--slate-500);">(정기시험: 100점 만점 × 반영비율% 환산 / 수행평가: 반영비율 = 만점 그대로 합산)</span>
+            <span style="font-size:0.8rem; font-weight:normal; color:var(--slate-500);">(정기시험: 100점 만점 × 비율% / 수행평가: 비율 = 배점 만점 그대로 합산)</span>
           </div>
           <div id="ratioSumBadge" class="ratio-sum-badge valid">
             <span>합계: 100% (정상)</span>
@@ -1225,33 +1528,36 @@
       <!-- 성취도 분할점수 설정 영역 -->
       <div class="cut-score-section">
         <div class="cut-score-title">
-          <span>🎯 성취도(A ~ E) 고정/변동 분할 기준점수</span>
-          <span style="font-size:0.8rem; font-weight:normal; color:var(--slate-500);">(학교 및 교과협의회 분할점수 적용)</span>
+          <span>🎯 성취도(A ~ E) 분할점수 및 최소성취수준 기준</span>
+          <span style="font-size:0.8rem; font-weight:normal; color:var(--slate-500);">(최소성취수준 기준점인 <b>E 분할점수</b> 미만 시 자동으로 미도달(I)로 판정됩니다)</span>
         </div>
         <div class="cut-score-grid">
           <div class="cut-score-card">
             <div class="cut-score-grade a">A</div>
-            <div><input type="number" id="cut_A" value="90" step="1" min="0" max="100" onchange="updateSummaryIfCalculated()"> 점 이상</div>
+            <div><input type="number" id="cut_A" value="90" step="0.1" min="0" max="100" onchange="updateSummaryIfCalculated()"> 점 이상</div>
           </div>
           <div class="cut-score-card">
             <div class="cut-score-grade b">B</div>
-            <div><input type="number" id="cut_B" value="80" step="1" min="0" max="100" onchange="updateSummaryIfCalculated()"> 점 이상</div>
+            <div><input type="number" id="cut_B" value="80" step="0.1" min="0" max="100" onchange="updateSummaryIfCalculated()"> 점 이상</div>
           </div>
           <div class="cut-score-card">
             <div class="cut-score-grade c">C</div>
-            <div><input type="number" id="cut_C" value="70" step="1" min="0" max="100" onchange="updateSummaryIfCalculated()"> 점 이상</div>
+            <div><input type="number" id="cut_C" value="70" step="0.1" min="0" max="100" onchange="updateSummaryIfCalculated()"> 점 이상</div>
           </div>
           <div class="cut-score-card">
             <div class="cut-score-grade d">D</div>
-            <div><input type="number" id="cut_D" value="60" step="1" min="0" max="100" onchange="updateSummaryIfCalculated()"> 점 이상</div>
+            <div><input type="number" id="cut_D" value="60" step="0.1" min="0" max="100" onchange="updateSummaryIfCalculated()"> 점 이상</div>
           </div>
-          <div class="cut-score-card">
+          <div class="cut-score-card min-std-card">
+            <span class="min-std-pill">★ 최소성취수준 기준</span>
             <div class="cut-score-grade e">E</div>
-            <div><input type="number" id="cut_E" value="40" step="1" min="0" max="100" onchange="updateSummaryIfCalculated()"> 점 이상</div>
+            <div><input type="number" id="cut_E" value="40" step="0.1" min="0" max="100" oninput="syncMinAchievementLabel()" onchange="syncMinAchievementLabel(); updateSummaryIfCalculated()"> 점 이상</div>
+            <div class="cut-score-hint">이수(도달) 하한선</div>
           </div>
-          <div class="cut-score-card" style="background:#fee2e2; border-color:#fca5a5;">
+          <div class="cut-score-card fail-std-card">
             <div class="cut-score-grade" style="color:#b91c1c;">미도달 (I)</div>
-            <div style="font-size:0.85rem; font-weight:700; color:#b91c1c; margin-top:6px;">최소성취수준 미만</div>
+            <div id="minAchievementFailLabel" style="font-size:0.88rem; font-weight:800; color:#b91c1c;">40점 미만</div>
+            <div class="cut-score-hint" style="color:#991b1b;">보충지도 대상 자동 선별</div>
           </div>
         </div>
       </div>
@@ -1286,9 +1592,31 @@
         </div>
       </div>
 
-      <!-- 드래그앤드롭 업로드 그리드 -->
-      <div class="upload-grid" id="uploadZoneGrid">
-        <!-- JS 동적 생성 -->
+      <!-- 정기시험 / 수행평가 행 분리 업로드 영역 -->
+      <div class="upload-group" id="examUploadSection">
+        <div class="upload-group-header">
+          <div class="upload-group-title">
+            <span>📝</span>
+            <span>정기시험(지필평가) 일람표 업로드</span>
+          </div>
+          <span class="upload-group-badge">원점수 100점 만점 × 반영비율(%) 환산</span>
+        </div>
+        <div class="upload-grid" id="examUploadGrid">
+          <!-- JS 동적 생성 -->
+        </div>
+      </div>
+
+      <div class="upload-group" id="perfUploadSection">
+        <div class="upload-group-header">
+          <div class="upload-group-title">
+            <span>⭐</span>
+            <span>수행평가 일람표 업로드</span>
+          </div>
+          <span class="upload-group-badge">입력 비율 = 배점 만점 그대로 합산</span>
+        </div>
+        <div class="upload-grid" id="perfUploadGrid">
+          <!-- JS 동적 생성 -->
+        </div>
       </div>
 
       <!-- 분석 실행 버튼 바 -->
@@ -1305,8 +1633,8 @@
       
       <!-- 인쇄용 헤더 (화면에서는 숨김, 인쇄 시 노출) -->
       <div class="print-header">
-        <h2>고교학점제 교과 성적 분석 및 최소성취수준 판정 결과표</h2>
-        <p id="printMetaInfo" style="font-size:0.9rem; color:#555;"></p>
+        <h2 id="printReportTitle">고교학점제 교과 성적 분석 및 최소성취수준 판정 결과표</h2>
+        <div class="print-meta-box" id="printMetaInfo"></div>
       </div>
 
       <!-- 핵심 KPI 통계 카드 -->
@@ -1343,8 +1671,11 @@
         <!-- 5등급제 상대평가 분포 -->
         <div class="stat-box">
           <div class="stat-box-title">
-            <span>📊 2022 개정 5등급제 분포 (나이스 중간석차 백분율)</span>
-            <span class="stat-box-badge">10% - 24% - 32% - 24% - 10%</span>
+            <span>📊 2022 개정 5등급제 분포 (경기도교육청·나이스 기준)</span>
+            <span class="stat-box-badge">10% · 24% · 32% · 24% · 10%</span>
+          </div>
+          <div class="stat-summary-strip" id="relQuotaSummaryStrip">
+            <!-- JS 동적 렌더링 -->
           </div>
           <div class="grade-bar-list" id="relGradeBarList">
             <!-- JS 동적 렌더링 -->
@@ -1356,6 +1687,9 @@
           <div class="stat-box-title">
             <span>📈 성취도(A~E) 및 최소성취수준 미도달(I) 분포</span>
             <span class="stat-box-badge" id="cutScoreInfoBadge">A(90) B(80) C(70) D(60) E(40)</span>
+          </div>
+          <div class="stat-summary-strip" id="absCutSummaryStrip">
+            <!-- JS 동적 렌더링 -->
           </div>
           <div class="grade-bar-list" id="absGradeBarList">
             <!-- JS 동적 렌더링 -->
@@ -1448,6 +1782,12 @@
             </tbody>
           </table>
         </div>
+
+        <!-- 인쇄용 하단 확인란 -->
+        <div class="print-footer">
+          <span>교과 담당 교사 확인: ________________ (인)</span>
+          <span>학업성적관리 담당 확인: ________________ (인)</span>
+        </div>
       </section>
 
     </div>
@@ -1469,12 +1809,24 @@
     let rawFileInfo = {}; // 업로드 파일 메타 정보
     let studentResultList = []; // 전체 분석 결과 목록
     let failedStudentList = []; // 미도달 학생 목록
+    let lastStatCounters = null; // 최근 분석 통계
     let activeTab = 'all'; // 'all' or 'fail'
 
     // 초기화 및 이벤트 리스너 등록
     window.addEventListener('DOMContentLoaded', () => {
       onConfigChange();
+      syncMinAchievementLabel();
     });
+
+    // E 분할점수 변경 시 미도달(I) 라벨 실시간 동기화
+    function syncMinAchievementLabel() {
+      const cutEEl = document.getElementById('cut_E');
+      const failLabelEl = document.getElementById('minAchievementFailLabel');
+      if (!cutEEl || !failLabelEl) return;
+      const val = parseFloat(cutEEl.value);
+      const displayVal = isNaN(val) ? 40 : val;
+      failLabelEl.textContent = `${displayVal}점 미만`;
+    }
 
     // 설정 변경 시 호출 (시험 횟수, 수행 횟수 변경)
     function onConfigChange() {
@@ -1574,26 +1926,32 @@
       updateUploadZoneWeights();
     }
 
-    // 업로드 존 동적 렌더링
+    // 업로드 존 동적 렌더링 (정기시험과 수행평가 별도 행으로 분리)
     function renderUploadZones() {
       const eCnt = parseInt(document.getElementById('examCount').value);
       const pCnt = parseInt(document.getElementById('perfCount').value);
-      const grid = document.getElementById('uploadZoneGrid');
-      grid.innerHTML = '';
+      const examSection = document.getElementById('examUploadSection');
+      const examGrid = document.getElementById('examUploadGrid');
+      const perfGrid = document.getElementById('perfUploadGrid');
 
-      // 지필평가 존
-      for (let i = 1; i <= eCnt; i++) {
-        createUploadZone(`w${i}`, `${i}차 정기시험(지필)`, '📝');
+      examGrid.innerHTML = '';
+      perfGrid.innerHTML = '';
+
+      if (eCnt > 0) {
+        examSection.style.display = 'block';
+        for (let i = 1; i <= eCnt; i++) {
+          createUploadZone(examGrid, `w${i}`, `${i}차 정기시험(지필)`, '📝');
+        }
+      } else {
+        examSection.style.display = 'none';
       }
 
-      // 수행평가 존
       for (let i = 1; i <= pCnt; i++) {
-        createUploadZone(`p${i}`, `수행평가 ${i}영역`, '⭐');
+        createUploadZone(perfGrid, `p${i}`, `수행평가 ${i}영역`, '⭐');
       }
     }
 
-    function createUploadZone(id, title, icon) {
-      const grid = document.getElementById('uploadZoneGrid');
+    function createUploadZone(targetGrid, id, title, icon) {
       const card = document.createElement('div');
       card.className = 'upload-card';
       card.id = `zone-${id}`;
@@ -1630,7 +1988,7 @@
         e.preventDefault();
         if (!card.classList.contains('active')) {
           card.style.borderColor = 'var(--slate-300)';
-          card.style.background = 'var(--slate-50)';
+          card.style.background = 'white';
         }
       };
 
@@ -1641,7 +1999,7 @@
         }
       };
 
-      grid.appendChild(card);
+      targetGrid.appendChild(card);
     }
 
     function updateUploadZoneWeights() {
@@ -1776,15 +2134,20 @@
     function startAnalysis() {
       const eCnt = parseInt(document.getElementById('examCount').value);
       const pCnt = parseInt(document.getElementById('perfCount').value);
-      const passLimit = parseFloat(document.getElementById('passLimit').value) || 40.0;
 
+      const parseCut = (id, fallback) => {
+        const v = parseFloat(document.getElementById(id).value);
+        return isNaN(v) ? fallback : v;
+      };
       const cuts = [
-        parseFloat(document.getElementById('cut_A').value) || 90,
-        parseFloat(document.getElementById('cut_B').value) || 80,
-        parseFloat(document.getElementById('cut_C').value) || 70,
-        parseFloat(document.getElementById('cut_D').value) || 60,
-        parseFloat(document.getElementById('cut_E').value) || 40
+        parseCut('cut_A', 90),
+        parseCut('cut_B', 80),
+        parseCut('cut_C', 70),
+        parseCut('cut_D', 60),
+        parseCut('cut_E', 40)
       ];
+      // 최소성취수준 미도달 판정 기준 = 성취도 E 분할점수 (기본 40점)
+      const passLimit = cuts[4];
 
       // 업로드 확인
       const allSids = new Set();
@@ -1876,10 +2239,30 @@
         return;
       }
 
-      // 2. 나이스 중간석차 백분율 및 2022 개정 5등급제 산출
-      // 정상 재적 학생만 석차 산출 대상 (학적변동자 제외)
+      // 2. 경기도교육청 학업성적관리 시행지침 및 나이스 5등급제 산출
+      // - 정상 재적 학생만 석차 산출 대상 (학적변동자 제외)
+      // - 등급별 누적 인원수 = 반올림(수강자수 × 등급별 누적비율: 10%, 34%, 66%, 90%, 100%)
+      //   예) 59명 중 1등급: 59 × 10% = 5.9 → 반올림하여 6명
+      // - 동점자 그룹이 등급 경계를 넘지 않으면 누적 인원수 기준으로 등급 부여
+      // - 동점자 그룹이 등급 경계에 걸쳐 초과할 경우 중간석차 백분율로 판정해 전원 동일 등급 부여
       const activeStudents = students.filter(s => !s.excluded).sort((a, b) => b.total - a.total);
       const totalActive = activeStudents.length;
+
+      const GRADE_PCTS = { 1: 10, 2: 34, 3: 66, 4: 90, 5: 100 };
+      const cumCut = {
+        1: Math.floor((totalActive * 10 + 50) / 100),
+        2: Math.floor((totalActive * 34 + 50) / 100),
+        3: Math.floor((totalActive * 66 + 50) / 100),
+        4: Math.floor((totalActive * 90 + 50) / 100),
+        5: totalActive
+      };
+      const targetCounts = {
+        1: cumCut[1],
+        2: cumCut[2] - cumCut[1],
+        3: cumCut[3] - cumCut[2],
+        4: cumCut[4] - cumCut[3],
+        5: cumCut[5] - cumCut[4]
+      };
 
       // 동점자 그룹핑 (점수별 그룹)
       let scoreGroups = [];
@@ -1897,21 +2280,36 @@
 
       scoreGroups.forEach(group => {
         const tieCount = group.members.length;
-        // 나이스 중간석차 공식: 시작석차 + (동점자수 - 1) / 2
-        const intermediateRank = currentRank + (tieCount - 1) / 2;
-        // 중간석차 백분율: (중간석차 / 총 유효학생수) * 100
+        const startRank = currentRank;
+        const endRank = startRank + tieCount - 1;
+        // 중간석차 공식: 석차 + (동점자수 - 1) / 2
+        const intermediateRank = startRank + (tieCount - 1) / 2;
+        // 중간석차 백분율: (중간석차 / 수강자수) * 100
         const percentage = totalActive > 0 ? (intermediateRank / totalActive) * 100 : 0;
 
-        // 2022 개정 교육과정 5등급제 기준:
-        // 1등급: ~10%, 2등급: ~34%, 3등급: ~66%, 4등급: ~90%, 5등급: ~100%
-        let grade = 5;
-        if (percentage <= 10.0001) grade = 1;
-        else if (percentage <= 34.0001) grade = 2;
-        else if (percentage <= 66.0001) grade = 3;
-        else if (percentage <= 90.0001) grade = 4;
-        else grade = 5;
+        // 시작 석차가 속하는 기준 등급 탐색
+        let baseGrade = 5;
+        for (let g = 1; g <= 5; g++) {
+          if (startRank <= cumCut[g]) {
+            baseGrade = g;
+            break;
+          }
+        }
+
+        let grade = baseGrade;
+        if (endRank > cumCut[baseGrade]) {
+          // 동점자 그룹이 등급 경계에 걸쳐 인원을 초과하는 경우: 중간석차 백분율로 판정
+          grade = 5;
+          for (let g = 1; g <= 5; g++) {
+            if (percentage <= GRADE_PCTS[g] + 1e-9) {
+              grade = g;
+              break;
+            }
+          }
+        }
 
         group.members.forEach(s => {
+          s.rank = startRank;
           s.rankGrade = grade;
           s.intermediateRank = intermediateRank;
           s.percentage = percentage;
@@ -1940,6 +2338,10 @@
         max: 0,
         min: 999,
         median: 0,
+        passLimit: passLimit,
+        cuts: cuts,
+        cumCut: cumCut,
+        targetCounts: targetCounts,
         rel: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
         relCuts: rankCuts,
         abs: { A: 0, B: 0, C: 0, D: 0, E: 0, I: 0 }
@@ -1966,7 +2368,7 @@
           else if (s.total >= cuts[3]) achGrade = 'D';
           else achGrade = 'E';
 
-          // 최소성취수준 도달 여부
+          // 최소성취수준 도달 여부 (E 분할점수 기준)
           const isPass = (s.total >= passLimit);
           if (!isPass) {
             achGrade = 'I'; // 최소성취수준 미도달
@@ -1991,6 +2393,7 @@
           }
         } else {
           s.achGrade = '제외';
+          s.rank = '-';
           s.rankGrade = '-';
           s.intermediateRank = '-';
           s.percentage = 0;
@@ -2008,12 +2411,14 @@
 
         scoreArray.sort((a, b) => a - b);
         const midIdx = Math.floor(scoreArray.length / 2);
-        statCounters.median = (scoreArray.length % 2 === 0) 
-          ? (scoreArray[midIdx - 1] + scoreArray[midIdx]) / 2 
+        statCounters.median = (scoreArray.length % 2 === 0)
+          ? (scoreArray[midIdx - 1] + scoreArray[midIdx]) / 2
           : scoreArray[midIdx];
       } else {
         statCounters.min = 0;
       }
+
+      lastStatCounters = statCounters;
 
       // 4. 화면 UI 렌더링
       renderDashboardKPI(statCounters);
@@ -2033,11 +2438,11 @@
       document.getElementById('kpiExcludedStudents').textContent = `유효 응시 ${stats.active}명 / 제외 ${stats.excluded}명`;
 
       document.getElementById('kpiPassedStudents').textContent = `${stats.passed}명`;
-      const passRate = stats.active > 0 ? ((stats.passed / stats.active) * 100).toFixed(1) : 0;
+      const passRate = stats.active > 0 ? ((stats.passed / stats.active) * 100).toFixed(1) : '0.0';
       document.getElementById('kpiPassRate').textContent = `도달율: ${passRate}%`;
 
       document.getElementById('kpiFailedStudents').textContent = `${stats.failed}명`;
-      const failRate = stats.active > 0 ? ((stats.failed / stats.active) * 100).toFixed(1) : 0;
+      const failRate = stats.active > 0 ? ((stats.failed / stats.active) * 100).toFixed(1) : '0.0';
       document.getElementById('kpiFailRate').textContent = `보충지도 대상율: ${failRate}%`;
 
       document.getElementById('kpiMeanScore').textContent = `${stats.mean.toFixed(1)}점`;
@@ -2059,9 +2464,29 @@
         alertBanner.style.display = 'none';
       }
 
-      // 인쇄용 메타 정보
-      document.getElementById('printMetaInfo').textContent = 
-        `기준일: ${new Date().toLocaleDateString('ko-KR')} | 총 응시생: ${stats.active}명 | 최소성취수준 기준: ${document.getElementById('passLimit').value}점 | 과목 평균: ${stats.mean.toFixed(1)}점`;
+      updatePrintHeader(stats);
+    }
+
+    // 인쇄용 헤더 정보 업데이트
+    function updatePrintHeader(stats) {
+      if (!stats) return;
+      const gradeNum = document.getElementById('gradeSelect').value;
+      const titleEl = document.getElementById('printReportTitle');
+      if (titleEl) {
+        titleEl.textContent = (activeTab === 'fail')
+          ? `${gradeNum}학년 최소성취수준 미도달(보충지도 대상자) 명단`
+          : `${gradeNum}학년 고교학점제 성적 분석 및 최소성취수준 판정 결과표`;
+      }
+      const metaEl = document.getElementById('printMetaInfo');
+      if (metaEl) {
+        metaEl.innerHTML = `
+          <span><b>산출일:</b> ${new Date().toLocaleDateString('ko-KR')}</span>
+          <span><b>수강인원:</b> ${stats.active}명 (제외 ${stats.excluded}명)</span>
+          <span><b>평균 / 표준편차:</b> ${stats.mean.toFixed(1)}점 / ${stats.stdDev.toFixed(2)}</span>
+          <span><b>최고 / 최저:</b> ${stats.max.toFixed(1)}점 / ${stats.min.toFixed(1)}점</span>
+          <span><b>최소성취수준 기준:</b> ${stats.passLimit}점 이상 (미도달 ${stats.failed}명)</span>
+        `;
+      }
     }
 
     // 5등급제 및 성취도 막대 차트 렌더링
@@ -2069,28 +2494,50 @@
       const relContainer = document.getElementById('relGradeBarList');
       relContainer.innerHTML = '';
 
+      const relSummary = document.getElementById('relQuotaSummaryStrip');
+      if (relSummary) {
+        relSummary.innerHTML = `수강자 <strong>${stats.active}명</strong> 반올림 정원: `
+          + `1등급 <strong>${stats.targetCounts[1]}명</strong> · `
+          + `2등급 <strong>${stats.targetCounts[2]}명</strong> · `
+          + `3등급 <strong>${stats.targetCounts[3]}명</strong> · `
+          + `4등급 <strong>${stats.targetCounts[4]}명</strong> · `
+          + `5등급 <strong>${stats.targetCounts[5]}명</strong>`;
+      }
+
       const relLabels = {
-        1: { title: '1등급', limit: '10%' },
-        2: { title: '2등급', limit: '누적 34%' },
-        3: { title: '3등급', limit: '누적 66%' },
-        4: { title: '4등급', limit: '누적 90%' },
-        5: { title: '5등급', limit: '누적 100%' }
+        1: { title: '1등급', ratio: '10%' },
+        2: { title: '2등급', ratio: '24%' },
+        3: { title: '3등급', ratio: '32%' },
+        4: { title: '4등급', ratio: '24%' },
+        5: { title: '5등급', ratio: '10%' }
       };
+
+      const maxRelPct = Math.max(
+        35,
+        ...[1, 2, 3, 4, 5].map(g => (stats.active > 0 ? (stats.rel[g] / stats.active) * 100 : 0))
+      );
 
       [1, 2, 3, 4, 5].forEach(g => {
         const count = stats.rel[g] || 0;
-        const pct = stats.active > 0 ? ((count / stats.active) * 100).toFixed(1) : '0.0';
-        const cut = stats.relCuts[g] === 999 ? '-' : `${stats.relCuts[g].toFixed(1)}점 이상`;
+        const pctNum = stats.active > 0 ? (count / stats.active) * 100 : 0;
+        const pct = pctNum.toFixed(1);
+        const barWidth = count > 0 ? Math.max(8, Math.min(100, (pctNum / maxRelPct) * 100)) : 0;
+        const cutTxt = stats.relCuts[g] === 999 ? '해당 없음' : `${stats.relCuts[g].toFixed(1)}점 이상`;
+        const target = stats.targetCounts[g];
 
         const row = document.createElement('div');
         row.className = 'grade-bar-item';
         row.innerHTML = `
-          <div class="grade-bar-label"><span class="grade-badge gb-${g}">${g}</span> ${relLabels[g].title}</div>
-          <div class="grade-bar-track">
-            <div class="grade-bar-fill rel-${g}" style="width: ${Math.min(parseFloat(pct), 100)}%;"></div>
+          <div class="grade-bar-label">
+            <div class="grade-bar-label-main"><span class="grade-badge gb-${g}">${g}</span> ${relLabels[g].title}</div>
+            <div class="grade-bar-label-sub">기준 ${relLabels[g].ratio} (${target}명)</div>
           </div>
-          <div class="grade-bar-count">
-            <b>${count}명</b> (${pct}%) <span style="font-size:0.75rem; color:var(--primary); font-weight:700;">[${cut}]</span>
+          <div class="grade-bar-track">
+            <div class="grade-bar-fill rel-${g}" style="width: ${barWidth}%;">${count > 0 ? `${pct}%` : ''}</div>
+          </div>
+          <div class="grade-bar-meta">
+            <span><b>${count}명</b></span>
+            <span class="cut-pill">기준: ${cutTxt}</span>
           </div>
         `;
         relContainer.appendChild(row);
@@ -2100,37 +2547,46 @@
       const absContainer = document.getElementById('absGradeBarList');
       absContainer.innerHTML = '';
 
-      const cuts = [
-        document.getElementById('cut_A').value,
-        document.getElementById('cut_B').value,
-        document.getElementById('cut_C').value,
-        document.getElementById('cut_D').value,
-        document.getElementById('cut_E').value
-      ];
+      const cuts = stats.cuts;
       document.getElementById('cutScoreInfoBadge').textContent = `A(≥${cuts[0]}) B(≥${cuts[1]}) C(≥${cuts[2]}) D(≥${cuts[3]}) E(≥${cuts[4]})`;
 
+      const absSummary = document.getElementById('absCutSummaryStrip');
+      if (absSummary) {
+        absSummary.innerHTML = `최소성취수준 판정 기준: <strong>${stats.passLimit}점 이상</strong> 이수(E) / <strong>${stats.passLimit}점 미만</strong> 미도달(I)`;
+      }
+
       const absGrades = [
-        { code: 'A', label: `A (≥${cuts[0]}점)` },
-        { code: 'B', label: `B (≥${cuts[1]}점)` },
-        { code: 'C', label: `C (≥${cuts[2]}점)` },
-        { code: 'D', label: `D (≥${cuts[3]}점)` },
-        { code: 'E', label: `E (≥${cuts[4]}점)` },
-        { code: 'I', label: `미도달 (<${document.getElementById('passLimit').value}점)` }
+        { code: 'A', label: '성취도 A', cutText: `${cuts[0]}점 이상`, pillClass: 'abs-cut' },
+        { code: 'B', label: '성취도 B', cutText: `${cuts[1]}점 이상`, pillClass: 'abs-cut' },
+        { code: 'C', label: '성취도 C', cutText: `${cuts[2]}점 이상`, pillClass: 'abs-cut' },
+        { code: 'D', label: '성취도 D', cutText: `${cuts[3]}점 이상`, pillClass: 'abs-cut' },
+        { code: 'E', label: '성취도 E', cutText: `${cuts[4]}점 이상 (최소)`, pillClass: 'abs-cut-min' },
+        { code: 'I', label: '미도달 (I)', cutText: `${stats.passLimit}점 미만`, pillClass: 'abs-cut-fail' }
       ];
+
+      const maxAbsPct = Math.max(
+        35,
+        ...absGrades.map(item => (stats.active > 0 ? ((stats.abs[item.code] || 0) / stats.active) * 100 : 0))
+      );
 
       absGrades.forEach(item => {
         const count = stats.abs[item.code] || 0;
-        const pct = stats.active > 0 ? ((count / stats.active) * 100).toFixed(1) : '0.0';
+        const pctNum = stats.active > 0 ? (count / stats.active) * 100 : 0;
+        const pct = pctNum.toFixed(1);
+        const barWidth = count > 0 ? Math.max(8, Math.min(100, (pctNum / maxAbsPct) * 100)) : 0;
 
         const row = document.createElement('div');
-        row.className = 'grade-bar-item';
+        row.className = 'grade-bar-item abs-item';
         row.innerHTML = `
-          <div class="grade-bar-label" style="width:95px; font-weight:700;">${item.label}</div>
-          <div class="grade-bar-track">
-            <div class="grade-bar-fill abs-${item.code}" style="width: ${Math.min(parseFloat(pct), 100)}%;"></div>
+          <div class="grade-bar-label">
+            <div class="grade-bar-label-main">${item.label}</div>
           </div>
-          <div class="grade-bar-count">
-            <b>${count}명</b> (${pct}%)
+          <div class="grade-bar-track">
+            <div class="grade-bar-fill abs-${item.code}" style="width: ${barWidth}%;">${count > 0 ? `${pct}%` : ''}</div>
+          </div>
+          <div class="grade-bar-meta">
+            <span><b>${count}명</b></span>
+            <span class="cut-pill ${item.pillClass}">${item.cutText}</span>
           </div>
         `;
         absContainer.appendChild(row);
@@ -2174,9 +2630,10 @@
       } else {
         allBtn.classList.remove('active');
         failBtn.classList.add('active');
-        alertBanner.style.display = 'flex';
+        alertBanner.style.display = failedStudentList.length > 0 ? 'flex' : 'none';
       }
 
+      updatePrintHeader(lastStatCounters);
       renderFilteredTable();
     }
 
@@ -2198,6 +2655,7 @@
 
       headHtml += `
         <th>학기말 합계</th>
+        <th>석차</th>
         <th>중간석차</th>
         <th>백분율</th>
         <th>5등급</th>
@@ -2234,7 +2692,7 @@
       tbody.innerHTML = '';
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="${6 + eCnt + pCnt + 5}" style="padding:40px; color:var(--slate-400);">조건에 해당하는 학생이 없습니다.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${6 + eCnt + pCnt + 6}" style="padding:40px; color:var(--slate-400);">조건에 해당하는 학생이 없습니다.</td></tr>`;
         return;
       }
 
@@ -2260,6 +2718,7 @@
         }
 
         const totalStr = s.excluded ? '-' : s.total.toFixed(1);
+        const origRankStr = s.excluded ? '-' : (s.tieCount > 1 ? `${s.rank}(${s.tieCount})` : `${s.rank}`);
         const rankStr = s.excluded ? '-' : s.intermediateRank;
         const pctStr = s.excluded ? '-' : `${s.percentage.toFixed(2)}%`;
         const gradeBadge = s.excluded ? '-' : `<span class="grade-badge gb-${s.rankGrade}">${s.rankGrade}</span> ${s.rankGrade}등급`;
@@ -2285,6 +2744,7 @@
 
         rowHtml += `
           <td><b style="color:var(--primary); font-size:0.95rem;">${totalStr}</b></td>
+          <td>${origRankStr}</td>
           <td>${rankStr}</td>
           <td>${pctStr}</td>
           <td>${gradeBadge}</td>
@@ -2335,6 +2795,7 @@
         for (let i = 1; i <= pCnt; i++) rowObj[`수행${i}원점수`] = s.scores[`p${i}`];
 
         rowObj["학기말합산점수"] = s.excluded ? "-" : s.total.toFixed(1);
+        rowObj["석차"] = s.excluded ? "-" : (s.tieCount > 1 ? `${s.rank}(${s.tieCount})` : s.rank);
         rowObj["중간석차"] = s.excluded ? "-" : s.intermediateRank;
         rowObj["중간석차백분율"] = s.excluded ? "-" : `${s.percentage.toFixed(2)}%`;
         rowObj["2022개정_5등급"] = s.excluded ? "-" : `${s.rankGrade}등급`;
